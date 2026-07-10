@@ -1,6 +1,6 @@
 ﻿{
 	"name": "FS_Audio_Fix",
-	"version_number": "1.0.0",
+	"version_number": "1.0.1",
 	"website_url": "https://github.com/Tizitendo/FS_Audio_Fix",
 	"description": "Fix various audio issues with the False Son boss",
 	"dependencies": [

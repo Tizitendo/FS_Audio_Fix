@@ -5,6 +5,7 @@ using RoR2;
 using RoR2.ContentManagement;
 using RoR2BepInExPack.GameAssetPathsBetter;
 using System;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 
 namespace FS_Audio_Fix;
@@ -17,7 +18,7 @@ public class FS_Arena_Fix : BaseUnityPlugin
     public const string PluginGUID = PluginAuthor + "." + PluginName;
     public const string PluginAuthor = "Onyx";
     public const string PluginName = "FS_Audio_Fix";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.0.1";
 
 	public void Awake()
     {
@@ -66,13 +67,13 @@ public class FS_Arena_Fix : BaseUnityPlugin
 	private void FissureSwingSync(On.EntityStates.FalseSonBoss.FissureSlam.orig_FixedUpdate orig, EntityStates.FalseSonBoss.FissureSlam self)
 	{
 		orig(self);
-		if (self.fixedAge > 0.4f && self.fissureExplosionTimer == 0)
+		if (self.fixedAge > 0.4f * self.duration / 0.33f && self.fissureExplosionTimer == 0)
 		{
 			self.fissureExplosionTimer = 0.1f;
 			self.fissureExplosionDelay += 0.1f;
 			Util.PlaySound("Play_boss_falseson_skill1_swing", self.gameObject);
 		}
-		if (self.fixedAge > 0.7f && self.fissureExplosionTimer <= 0.1f)
+		if (self.fixedAge > 0.7f * self.duration / 0.33f && self.fissureExplosionTimer <= 0.1f)
 		{
 			self.fissureExplosionTimer = 0.2f;
 			self.fissureExplosionDelay += 0.1f;
@@ -83,7 +84,7 @@ public class FS_Arena_Fix : BaseUnityPlugin
 	private void SwatSwingSync(On.EntityStates.FalseSonBoss.SwatAwayPlayersSlam.orig_FixedUpdate orig, SwatAwayPlayersSlam self)
 	{
 		orig(self);
-		if (self.fixedAge > 0.4f && !self.detonateNextFrame)
+		if (self.fixedAge > 0.4f * self.baseDuration / 1.85f && !self.detonateNextFrame)
 		{
 			self.detonateNextFrame = true;
 			Util.PlaySound("Play_boss_falseson_skill1_swing", self.gameObject);
